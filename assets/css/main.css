@@ -1283,6 +1283,27 @@ h6 {
 }
 
 
+/* Legenda do popup: sem caixa, letras brancas abaixo da foto */
+.glightbox-clean .gslide-description {
+  background: transparent;
+}
+.glightbox-clean .gdesc-inner {
+  padding: .9rem .25rem 0;
+  text-align: center;
+}
+.glightbox-clean .gslide-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+}
+.glightbox-clean .gslide-desc {
+  margin-top: .25rem;
+  font-size: .9rem;
+  color: rgba(255, 255, 255, .8);
+}
+
 
 
 /* =========================================================================
@@ -1720,11 +1741,107 @@ h6 {
 
 
 
+/* =========================================================================
+   22. CARDÁPIO | layout "cardapio-lista"
+   ========================================================================= */
 
+/* Coluna estreita e centralizada (boa para leitura de lista) */
+.cardapio-conteudo {
+  max-width: 44rem;
+  margin: 0 auto;
+}
 
+/* ----- Campo de busca (formato pílula, com lupa à esquerda) ----- */
+.cardapio-busca {
+  position: relative;
+  margin-bottom: 2.5rem;
+}
+.cardapio-busca i {
+  position: absolute;
+  top: 50%;
+  left: 1.1rem;
+  transform: translateY(-50%);
+  color: var(--color-primary);
+  pointer-events: none;            /* o clique "atravessa" a lupa e vai para o campo */
+}
+.cardapio-campo {
+  padding: .8rem 1.25rem .8rem 2.9rem;
+  border-radius: 50rem;
+  box-shadow: 0 4px 16px rgba(17, 24, 39, .05);
+}
+.cardapio-campo:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb), .2);
+}
 
+/* Contador de resultados (discreto, alinhado à esquerda do campo) */
+.cardapio-contagem {
+  margin: 0 0 2rem 1.25rem;
+  font-size: .85rem;
+  color: var(--color-muted);
+}
 
+/* ----- Categoria ----- */
+.cardapio-categoria { margin-bottom: .75rem; }
+.cardapio-categoria-titulo {
+  margin-bottom: .5rem;
+  padding-bottom: .6rem;
+  font-size: 1.2rem;
+  color: var(--color-primary);
+  border-bottom: 1px solid var(--color-border);
+}
 
+/* ----- Itens: nome ........ preço ----- */
+.cardapio-itens {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.cardapio-item {
+  display: flex;
+  align-items: center;             /* miniatura, nome e preço alinhados no meio */
+  padding: .6rem 0;
+}
+.cardapio-nome { font-weight: 600; }
+
+/* Linha pontilhada entre o nome e o preço (ocupa o espaço que sobra) */
+.cardapio-linha {
+  flex: 1 1 1rem;
+  min-width: 1rem;
+  margin: 0 .75rem;
+  border-bottom: 2px dotted var(--color-border);
+  transform: translateY(.35em);    /* desce a linha até a altura da base do texto */
+}
+
+.cardapio-preco {
+  white-space: nowrap;             /* o preço nunca quebra em duas linhas */
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Mensagem de "nada encontrado" */
+.cardapio-vazio {
+  text-align: center;
+  color: var(--color-muted);
+}
+
+/* ----- Miniatura do produto (clique abre o popup) ----- */
+.cardapio-foto {
+  flex-shrink: 0;                  /* a miniatura nunca encolhe */
+  display: block;
+  margin-right: .75rem;
+  cursor: zoom-in;
+}
+.cardapio-foto img {
+  display: block;
+  width: 2.5rem;
+  height: 2.5rem;
+  object-fit: cover;               /* corta o excesso, sem deformar */
+  border-radius: .5rem;
+  transition: transform .2s;
+}
+.cardapio-foto:hover img { transform: scale(1.08); }
 
 
 

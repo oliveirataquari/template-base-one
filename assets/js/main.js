@@ -411,6 +411,78 @@
 
 
 
+  /* ---------------------------------------------------------------------
+     CARDÁPIO (busca em tempo real + fotos em popup)
+        - Filtra enquanto digita, olhando só o NOME do produto
+        - Ignora acentos e maiúsculas (café = CAFE = Cafe)
+        - Esconde as categorias que ficaram sem nenhum item
+        - Mostra a contagem: "6 itens" (campo vazio) ou "2 resultados" (buscando)
+        - Cada miniatura abre a foto grande em popup (GLightbox), uma por vez
+     --------------------------------------------------------------------- */
+  const cardapio = document.querySelector(".cardapio-lista");
+
+  if (cardapio) {
+    const campo = cardapio.querySelector(".cardapio-campo");
+    const itens = cardapio.querySelectorAll(".cardapio-item");
+    const categorias = cardapio.querySelectorAll(".cardapio-categoria");
+    const vazio = cardapio.querySelector(".cardapio-vazio");
+    const termoVazio = cardapio.querySelector(".cardapio-termo");
+    const contagem = cardapio.querySelector(".cardapio-contagem");
+
+    // Tira acentos, passa para minúsculas e remove espaços das pontas
+    function normalizar(texto) {
+      return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    }
+
+    // Guarda o nome normalizado de cada item uma vez só (a busca fica mais rápida)
+    const nomes = Array.from(itens).map(function (item) {
+      return normalizar(item.querySelector(".cardapio-nome").textContent);
+    });
+
+    function filtrar() {
+      const busca = normalizar(campo.value);
+      let encontrados = 0;
+
+      // Mostra só os itens cujo nome contém o que foi digitado
+      itens.forEach(function (item, i) {
+        const achou = nomes[i].includes(busca);
+        item.hidden = !achou;
+        if (achou) encontrados++;
+      });
+
+      // Categoria sem nenhum item visível some
+      categorias.forEach(function (categoria) {
+        categoria.hidden = !categoria.querySelector(".cardapio-item:not([hidden])");
+      });
+
+      // Contador: "itens" quando não há busca, "resultados" quando há
+      const palavra = busca === ""
+        ? (encontrados === 1 ? "item" : "itens")
+        : (encontrados === 1 ? "resultado" : "resultados");
+      contagem.textContent = encontrados + " " + palavra;
+
+      // Mensagem de "nada encontrado"
+      vazio.hidden = encontrados > 0;
+      termoVazio.textContent = campo.value.trim();
+    }
+
+    campo.addEventListener("input", filtrar);
+    filtrar();                       // preenche o contador assim que a página abre
+
+    // ----- Fotos em popup -----
+    // Cada foto recebe um grupo próprio (data-gallery único): abre sozinha, sem setas
+    const fotos = cardapio.querySelectorAll(".cardapio-foto");
+    fotos.forEach(function (foto, i) {
+      foto.setAttribute("data-gallery", "cardapio-" + i);
+    });
+
+    if (typeof GLightbox !== "undefined" && fotos.length) {
+      GLightbox({ selector: ".cardapio-foto", loop: false });
+    }
+  }
+
+
+
 
 
 

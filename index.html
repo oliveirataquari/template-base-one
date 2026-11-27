@@ -917,6 +917,70 @@
 
 
     <!-- =====================================================================
+         CARDÁPIO | layout "cardapio-lista" (busca em tempo real + categorias)
+         A busca olha só o NOME do produto (.cardapio-nome); a categoria aparece
+         no resultado quando algum item dela é encontrado.
+         Para adicionar um produto: copie um <li class="cardapio-item">.
+         Para adicionar uma categoria: copie um bloco <div class="cardapio-categoria">.
+         ===================================================================== -->
+    <section id="cardapio" class="secao cardapio-lista">
+      <div class="container">
+
+        <!-- Cabeçalho da seção (padrão reutilizável) -->
+        <div class="secao-cabecalho">
+          <span class="secao-rotulo">Cardápio</span>
+          <h2 class="secao-titulo">Conheça nossas opções</h2>
+          <p class="secao-subtitulo">Digite abaixo para encontrar o que você procura.</p>
+        </div>
+
+        <div class="cardapio-conteudo">
+
+          <!-- Campo de busca -->
+          <div class="cardapio-busca">
+            <label for="cardapioBusca" class="visually-hidden">Buscar no cardápio</label>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <input type="search" id="cardapioBusca" class="form-control cardapio-campo"
+                   placeholder="Digite aqui sua busca" autocomplete="off">
+          </div>
+
+          <!-- Contador de resultados (o texto é preenchido pelo main.js) -->
+          <p class="cardapio-contagem hide" role="status" aria-live="polite"></p>
+
+          <!-- Categoria 1 -->
+          <div class="cardapio-categoria">
+            <h3 class="cardapio-categoria-titulo">Cafés</h3>
+            <ul class="cardapio-itens">
+              <li class="cardapio-item"><a href="assets/img/img-01.jpg" class="cardapio-foto" data-title="Espresso" data-description="Grão selecionado, intenso e encorpado."><img src="assets/img/img-01.jpg" alt="Foto: Espresso" width="40" height="40" loading="lazy"></a><span class="cardapio-nome">Espresso</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$ 6,00</span></li>
+              <li class="cardapio-item"><span class="cardapio-nome">Cappuccino</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$ 12,00</span></li>
+              <li class="cardapio-item"><span class="cardapio-nome">Café coado</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$ 5,00</span></li>
+            </ul>
+          </div>
+
+          <!-- Categoria 2 -->
+          <div class="cardapio-categoria">
+            <h3 class="cardapio-categoria-titulo">Doces</h3>
+            <ul class="cardapio-itens">
+              <li class="cardapio-item"><span class="cardapio-nome">Bolo de cenoura</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$ 14,00</span></li>
+              <li class="cardapio-item"><span class="cardapio-nome">Brownie</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$ 11,00</span></li>
+              <li class="cardapio-item"><span class="cardapio-nome">Torta de limão</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$ 16,00</span></li>
+            </ul>
+          </div>
+
+          <!-- Mensagem quando a busca não encontra nada (escondida por padrão) -->
+          <p class="cardapio-vazio" role="status" hidden>
+            Nenhum item encontrado para “<span class="cardapio-termo"></span>”.
+          </p>
+
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+    <!-- =====================================================================
          CONTATO | layout "contato-whatsapp" (formulário que abre o WhatsApp)
          Não envia dados para servidor: o main.js monta a mensagem e abre
          o WhatsApp com o texto pronto.
