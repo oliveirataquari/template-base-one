@@ -1248,7 +1248,8 @@ h6 {
 
 /* Fundo levemente escuro sobre o site */
 .glightbox-container .goverlay {
-  background: rgba(17, 24, 39, .7) !important;
+  /* background: rgba(17, 24, 39, .7) !important; */
+  background: rgba(0, 0, 0, .8) !important;
 }
 
 /* Imagem ampliada com cantos arredondados */
@@ -1785,6 +1786,7 @@ h6 {
 .cardapio-categoria { margin-bottom: .75rem; }
 .cardapio-categoria-titulo {
   margin-bottom: .5rem;
+  margin-top: 1.8rem;;
   padding-bottom: .6rem;
   font-size: 1.2rem;
   color: var(--color-primary);
@@ -1797,17 +1799,23 @@ h6 {
   padding: 0;
   margin: 0;
 }
+/* Cada item é uma grade: linha 1 = foto | nome | pontilhado | preço, linha 2 = observação */
 .cardapio-item {
-  display: flex;
-  align-items: center;             /* miniatura, nome e preço alinhados no meio */
+  display: grid;
+  grid-template-columns: auto auto minmax(1rem, 1fr) auto;
+  align-items: center;
   padding: .6rem 0;
 }
+/* Posição fixa de cada peça (assim funciona com ou sem foto e com ou sem observação) */
+.cardapio-foto  { grid-column: 1; grid-row: 1; }
+.cardapio-nome  { grid-column: 2; grid-row: 1; }
+.cardapio-linha { grid-column: 3; grid-row: 1; }
+.cardapio-preco { grid-column: 4; grid-row: 1; }
+
 .cardapio-nome { font-weight: 600; }
 
 /* Linha pontilhada entre o nome e o preço (ocupa o espaço que sobra) */
 .cardapio-linha {
-  flex: 1 1 1rem;
-  min-width: 1rem;
   margin: 0 .75rem;
   border-bottom: 2px dotted var(--color-border);
   transform: translateY(.35em);    /* desce a linha até a altura da base do texto */
@@ -1843,6 +1851,15 @@ h6 {
 }
 .cardapio-foto:hover img { transform: scale(1.08); }
 
+/* ----- Observação opcional abaixo do nome (alinhada ao nome, com ou sem foto) ----- */
+.cardapio-obs {
+  grid-column: 2 / -1;             /* começa na coluna do nome e vai até o fim */
+  grid-row: 2;
+  margin-top: .05rem;
+  font-size: .8rem;
+  line-height: 1.1;
+  color: var(--color-muted);
+}
 
 
 
