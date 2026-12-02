@@ -906,6 +906,13 @@ h6 {
   background: rgba(var(--bs-primary-rgb), .08);
   color: var(--color-primary);
   font-size: 1.6rem;
+  transition: background-color .25s, color .25s;
+}
+
+/* Ao passar o mouse no card: círculo azul e ícone branco */
+.servicos-card:hover .servicos-card-icone {
+  background: var(--color-primary);
+  color: #fff;
 }
 
 /* Título e texto do card */
