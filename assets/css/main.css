@@ -619,7 +619,7 @@ h6 {
   }
 
   .header-sobre-hero:not(.scrolled) .navmenu .nav-link::after {
-    background: #fff;
+    background: var(--color-primary);
   }
 }
 
