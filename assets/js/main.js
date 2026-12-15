@@ -284,12 +284,14 @@
     });
   }
 
-    /* ---------------------------------------------------------------------
+  
+  /* ---------------------------------------------------------------------
      8. CONTATO (formulário que abre o WhatsApp)
         - Máscara no telefone: (00) 00000-0000 (celular) ou (00) 0000-0000 (fixo)
+        - O número de destino vem do SETOR escolhido (data-whatsapp da <option>)
+        - Se a opção não tiver número, usa o data-whatsapp do <form> (reserva)
         - Valida os campos (mensagens do Bootstrap)
-        - Monta o texto com nome, telefone e mensagem
-        - Abre o WhatsApp do número definido em data-whatsapp no <form>
+        - Monta o texto com setor, nome, telefone e mensagem
         - Nada é enviado para servidor
      --------------------------------------------------------------------- */
   const contatoForm = document.getElementById("contatoForm");
@@ -320,25 +322,30 @@
     contatoForm.addEventListener("submit", function (evento) {
       evento.preventDefault();                       // impede o envio padrão do formulário
 
-      // Campo vazio ou telefone incompleto: mostra os avisos em vermelho e para por aqui
+      // Campo vazio, setor não escolhido ou telefone incompleto: mostra os avisos e para
       if (!contatoForm.checkValidity()) {
         contatoForm.classList.add("was-validated");
         return;
       }
 
       // Lê os campos (trim = tira espaços do começo e do fim)
+      const setor = contatoForm.elements["setor"].value;
       const nome = contatoForm.elements["nome"].value.trim();
       const telefone = contatoForm.elements["telefone"].value.trim();
       const mensagem = contatoForm.elements["mensagem"].value.trim();
 
+      // Número do setor escolhido (ou o número reserva do <form>)
+      const opcao = contatoForm.elements["setor"].selectedOptions[0];
+      const numero = opcao.getAttribute("data-whatsapp") || contatoForm.getAttribute("data-whatsapp");
+
       // Texto que chegará pronto no WhatsApp (\n = quebra de linha)
       const texto =
         "Olá! Meu nome é " + nome + ".\n" +
+        "Setor: " + setor + "\n" +
         "Telefone: " + telefone + "\n\n" +
         mensagem;
 
       // Monta o link (encodeURIComponent converte acentos e espaços para o formato da URL)
-      const numero = contatoForm.getAttribute("data-whatsapp");
       const link = "https://wa.me/" + numero + "?text=" + encodeURIComponent(texto);
 
       // Abre o WhatsApp em outra aba e limpa o formulário

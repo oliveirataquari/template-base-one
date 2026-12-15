@@ -1001,6 +1001,19 @@
         <!-- novalidate: a validação é feita pelo main.js (mensagens do Bootstrap) -->
         <form id="contatoForm" class="contato-form needs-validation" data-whatsapp="5551999999999" novalidate>
 
+          <!-- Setor: o número de WhatsApp de cada setor fica em data-whatsapp
+               (código do país + DDD + número, só dígitos). Para adicionar um setor, copie uma <option>. -->
+          <div class="mb-3">
+            <label for="contatoSetor" class="form-label">Setor</label>
+            <select class="form-select" id="contatoSetor" name="setor" required>
+              <option value="" selected disabled>Selecione o setor</option>
+              <option value="Financeiro" data-whatsapp="5551999990001">Financeiro</option>
+              <option value="RH" data-whatsapp="5551999990002">RH</option>
+              <option value="Administração" data-whatsapp="5551999990003">Administração</option>
+            </select>
+            <div class="invalid-feedback">Escolha um setor.</div>
+          </div>
+
           <div class="mb-3">
             <label for="contatoNome" class="form-label">Nome</label>
             <input type="text" class="form-control" id="contatoNome" name="nome" autocomplete="name" required>
