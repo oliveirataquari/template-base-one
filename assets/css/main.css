@@ -1879,6 +1879,63 @@ h6 {
 
 
 
+/* =========================================================================
+   23. FAIXA COM IMAGEM FIXA | layout "faixa-imagem"
+   ========================================================================= */
+.faixa-imagem {
+  /* ---- AJUSTES (mude aqui) ---- */
+  --faixa-altura: 50vh;                          /* 30% da altura da tela | ou fixa: 300px */
+  --faixa-overlay: rgba(17, 24, 39, .6);         /* cor e escuridão (último número: 0 a 1) */
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--faixa-altura);               /* altura mínima: cresce sozinha se o texto precisar */
+  padding: 3rem 0;
+  text-align: center;
+  color: #fff;
+
+  /* Imagem de fundo fixa (a imagem vem do style no HTML) */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+/* Camada escura sobre a imagem */
+.faixa-imagem::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--faixa-overlay);
+}
+
+/* Conteúdo à frente do overlay */
+.faixa-conteudo {
+  position: relative;
+  z-index: 1;
+}
+.faixa-titulo {
+  margin-bottom: .5rem;
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+}
+.faixa-texto {
+  max-width: 40rem;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, .9);
+}
+
+/* Celulares e tablets: o efeito de imagem fixa costuma falhar ou travar em telas de toque
+   (o iPhone, por exemplo, ignora). Aqui a imagem rola junto com a página.
+   Se quiser testar o efeito fixo no celular também, apague este bloco. */
+@media (hover: none) {
+  .faixa-imagem { background-attachment: scroll; }
+}
+
+
 
 
 
