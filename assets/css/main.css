@@ -625,9 +625,8 @@ h6 {
 
 /* ----- Seção hero-video ----- */
 .hero-video {
-  --hero-video-overlay: rgba(17, 24, 39, .55);
-  /* AJUSTE AQUI: cor e escuridão (último número: 0 a 1) */
-
+  --hero-video-overlay: rgba(17, 24, 39, .55);  /* AJUSTE AQUI: cor e escuridão (último número: 0 a 1) */
+  --hero-video-gradiente: .5;  /* AJUSTE AQUI: intensidade do degradê azul na base (0 a 1) */
   position: relative;
   overflow: hidden;
   height: var(--hero-altura);
@@ -651,6 +650,19 @@ h6 {
   position: absolute;
   inset: 0;
   background: var(--hero-video-overlay);
+}
+
+/* Degradê na cor principal do tema: forte na base da tela e transparente a partir do meio */
+.hero-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(var(--bs-primary-rgb), var(--hero-video-gradiente)) 0%,
+    rgba(var(--bs-primary-rgb), 0) 50%                          /* 50% = até o meio; mude para 70% para subir mais */
+  );
+  pointer-events: none;            /* não atrapalha cliques nos botões */
 }
 
 /* Conteúdo centralizado sobre o vídeo */
@@ -1216,6 +1228,25 @@ h6 {
 .galeria-item:hover img {
   transform: scale(1.05);
 }
+
+/* Overlay na cor principal do tema ao passar o mouse (ou focar com o teclado) */
+.galeria-item {
+  position: relative;              /* base para a camada de cor */
+}
+.galeria-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--bs-primary-rgb), .6);   /* AJUSTE AQUI: último número = intensidade (0 a 1) */
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;            /* o clique atravessa a camada e abre o lightbox normalmente */
+}
+.galeria-item:hover::after,
+.galeria-item:focus-visible::after {
+  opacity: 1;
+}
+
 
 /* ----- Setas (abaixo do carrossel, canto direito) ----- */
 .galeria-setas {
