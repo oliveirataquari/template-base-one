@@ -1936,6 +1936,94 @@ h6 {
 }
 
 
+/* =========================================================================
+   24. PLANOS E PREÇOS | layout "planos-cards"
+   ========================================================================= */
+
+/* ----- Card (mesmo estilo dos outros cards do tema) ----- */
+.planos-card {
+  height: 100%;                    /* todos os planos com a mesma altura */
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  transition: transform .25s, box-shadow .25s, border-color .25s;
+}
+.planos-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(17, 24, 39, .08);
+}
+
+/* Plano em destaque: fundo azul clarinho, borda e brilho azuis */
+.planos-destaque {
+  background: linear-gradient(135deg, var(--color-bg) 40%, rgba(var(--bs-primary-rgb), .08));
+  border-color: rgba(var(--bs-primary-rgb), .4);
+  box-shadow: 0 10px 30px rgba(var(--bs-primary-rgb), .12);
+}
+
+/* ----- Nome e preço ----- */
+.planos-nome {
+  margin-bottom: 1.25rem;
+  font-size: 1.3rem;
+}
+.planos-preco {
+  display: flex;
+  align-items: baseline;
+  gap: .35rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px dashed var(--color-border);
+}
+.planos-moeda {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+.planos-valor {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--color-text);
+}
+.planos-periodo {
+  font-size: .9rem;
+  color: var(--color-muted);
+}
+
+/* ----- Lista de benefícios ----- */
+.planos-lista {
+  flex-grow: 1;                    /* empurra o botão para o fim do card, alinhando todos */
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2rem;
+  display: grid;
+  gap: .9rem;
+}
+.planos-lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: .7rem;
+}
+.planos-lista i {
+  margin-top: .15rem;
+  color: var(--color-primary);
+}
+
+/* Item que NÃO faz parte do plano: cinza e com ícone de traço */
+.planos-lista .planos-indisponivel,
+.planos-lista .planos-indisponivel i {
+  color: #9ca3af;
+}
+
+/* ----- Botão (ocupa a largura toda do card) ----- */
+.planos-card .btn {
+  width: 100%;
+  padding: .7rem 1.2rem;
+  font-size: 1rem;
+}
 
 
 

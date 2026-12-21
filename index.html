@@ -3,8 +3,8 @@
 
 <head>
   <!-- ===================================================================
-       BaseOne | Template multi-negócio em Bootstrap 5
-       Versão: 1.0 (06/11/2026)
+       BASE1 | Template multi-negócio em Bootstrap 5
+       Versão: 1.0 (18/12/2026)
        Autor: Tiago Oliveira
        =================================================================== -->
 
@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- ===== SEO básico (TROCAR em cada projeto) ===== -->
-  <title>BaseOne | Generic Template</title>
+  <title>BASE1 | Generic Template</title>
   <meta name="description" content="Descrição da empresa em até 155 caracteres, com a palavra-chave principal.">
   <meta name="keywords" content="palavra-chave 1, palavra-chave 2, palavra-chave 3">
   <meta name="author" content="Nome da Empresa">
@@ -125,7 +125,7 @@
 
       <a href="index.html" class="logo" aria-label="Nome da Empresa - página inicial">
         <i class="bi bi-layers-fill" aria-hidden="true"></i>
-        <span>BASE</span>
+        <span>BASE1</span>
       </a>
 
       <!-- 2) MENU DE NAVEGAÇÃO (centro no desktop | painel que abre abaixo do header no mobile) -->
@@ -550,6 +550,90 @@
     </section>
 
 
+
+
+        <!-- =====================================================================
+         PLANOS E PREÇOS | layout "planos-cards"
+         Desktop: 3 colunas | Tablet e mobile: 1 coluna
+         Plano em destaque: classe "planos-destaque" no card (só um, em geral).
+         Item NÃO incluso no plano: classe "planos-indisponivel" + ícone bi-dash-circle.
+         Para adicionar um plano: copie um bloco <div class="col-lg-4">.
+         ===================================================================== -->
+    <section id="planos" class="secao planos-cards">
+      <div class="container">
+
+        <!-- Cabeçalho da seção (padrão reutilizável) -->
+        <div class="secao-cabecalho">
+          <span class="secao-rotulo">Planos</span>
+          <h2 class="secao-titulo">Escolha o plano ideal</h2>
+          <p class="secao-subtitulo">Frase curta que apresenta as opções e os valores.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+          <!-- Plano 1 -->
+          <div class="col-md-8 col-lg-4">
+            <div class="planos-card">
+              <h3 class="planos-nome">Plano Básico</h3>
+              <div class="planos-preco">
+                <span class="planos-moeda">R$</span>
+                <span class="planos-valor">18,00</span>
+                <span class="planos-periodo">/mês</span>
+              </div>
+              <ul class="planos-lista">
+                <li><i class="bi bi-check-circle" aria-hidden="true"></i>Primeiro benefício do plano</li>
+                <li><i class="bi bi-check-circle" aria-hidden="true"></i>Segundo benefício do plano</li>
+                <li><i class="bi bi-check-circle" aria-hidden="true"></i>Terceiro benefício do plano</li>
+                <li class="planos-indisponivel"><i class="bi bi-dash-circle" aria-hidden="true"></i><span class="visually-hidden">Não incluso: </span>Quarto benefício do plano</li>
+                <li class="planos-indisponivel"><i class="bi bi-dash-circle" aria-hidden="true"></i><span class="visually-hidden">Não incluso: </span>Quinto benefício do plano</li>
+              </ul>
+              <a href="#contato" class="btn btn-cta-outline">Contratar</a>
+            </div>
+          </div>
+
+          <!-- Plano 2 (em destaque) -->
+          <div class="col-md-8 col-lg-4">
+            <div class="planos-card planos-destaque">
+              <h3 class="planos-nome">Plano Padrão</h3>
+              <div class="planos-preco">
+                <span class="planos-moeda">R$</span>
+                <span class="planos-valor">27,00</span>
+                <span class="planos-periodo">/mês</span>
+              </div>
+              <ul class="planos-lista">
+                <li><i class="bi bi-check-circle" aria-hidden="true"></i>Primeiro benefício do plano</li>
+                <li><i class="bi bi-check-circle" aria-hidden="true"></i>Segundo benefício do plano</li>
+                <li><i class="bi bi-check-circle" aria-hidden="true"></i>Terceiro benefício do plano</li>
+                <li><i class="bi bi-check-circle" aria-hidden="true"></i>Quarto benefício do plano</li>
+                <li><i class="bi bi-check-circle" aria-hidden="true"></i>Quinto benefício do plano</li>
+              </ul>
+              <a href="#contato" class="btn btn-cta-outline">Contratar</a>
+            </div>
+          </div>
+
+          <!-- Plano 3 -->
+          <div class="col-md-8 col-lg-4">
+            <div class="planos-card">
+              <h3 class="planos-nome">Plano Premium</h3>
+              <div class="planos-preco">
+                <span class="planos-moeda">R$</span>
+                <span class="planos-valor">45,00</span>
+                <span class="planos-periodo">/mês</span>
+              </div>
+              <ul class="planos-lista">
+                <li><i class="bi bi-check-circle" aria-hidden="true"></i>Primeiro benefício do plano</li>
+                <li><i class="bi bi-check-circle" aria-hidden="true"></i>Segundo benefício do plano</li>
+                <li><i class="bi bi-check-circle" aria-hidden="true"></i>Terceiro benefício do plano</li>
+                <li><i class="bi bi-check-circle" aria-hidden="true"></i>Quarto benefício do plano</li>
+                <li><i class="bi bi-check-circle" aria-hidden="true"></i>Quinto benefício do plano</li>
+              </ul>
+              <a href="#contato" class="btn btn-cta-outline">Contratar</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
 
 
 
