@@ -84,8 +84,9 @@
 <!-- data-bs-spy: destaca no menu a seção que está visível (Scrollspy do Bootstrap) -->
 
 <!-- <body data-bs-spy="scroll" data-bs-target="#navmenu" data-bs-root-margin="-80px 0px -60% 0px" data-bs-smooth-scroll="true" tabindex="0"> -->
+
 <body data-bs-spy="scroll" data-bs-target="#navmenu" data-bs-root-margin="-80px 0px -60% 0px" tabindex="0">
-  
+
 
   <!-- =====================================================================
        PRELOADER (ícone de carregamento)
@@ -552,7 +553,7 @@
 
 
 
-        <!-- =====================================================================
+    <!-- =====================================================================
          PLANOS E PREÇOS | layout "planos-cards"
          Desktop: 3 colunas | Tablet e mobile: 1 coluna
          Plano em destaque: classe "planos-destaque" no card (só um, em geral).
@@ -584,8 +585,10 @@
                 <li><i class="bi bi-check-circle" aria-hidden="true"></i>Primeiro benefício do plano</li>
                 <li><i class="bi bi-check-circle" aria-hidden="true"></i>Segundo benefício do plano</li>
                 <li><i class="bi bi-check-circle" aria-hidden="true"></i>Terceiro benefício do plano</li>
-                <li class="planos-indisponivel"><i class="bi bi-dash-circle" aria-hidden="true"></i><span class="visually-hidden">Não incluso: </span>Quarto benefício do plano</li>
-                <li class="planos-indisponivel"><i class="bi bi-dash-circle" aria-hidden="true"></i><span class="visually-hidden">Não incluso: </span>Quinto benefício do plano</li>
+                <li class="planos-indisponivel"><i class="bi bi-dash-circle" aria-hidden="true"></i><span
+                    class="visually-hidden">Não incluso: </span>Quarto benefício do plano</li>
+                <li class="planos-indisponivel"><i class="bi bi-dash-circle" aria-hidden="true"></i><span
+                    class="visually-hidden">Não incluso: </span>Quinto benefício do plano</li>
               </ul>
               <a href="#contato" class="btn btn-cta-outline">Contratar</a>
             </div>
@@ -735,6 +738,185 @@
 
 
 
+
+    <!-- =====================================================================
+         EQUIPE | layout "equipe-retratos" (foto em formato retrato + informações sobre a imagem)
+         Desktop: 4 colunas | Tablet: 2 colunas | Mobile: 1 coluna
+         Informações por profissional (todas opcionais, apague a linha que não usar):
+         nome, especialização, registro profissional, mini bio e contatos.
+         Para adicionar um profissional: copie um bloco <div class="col-md-6 col-lg-3">.
+         ===================================================================== -->
+    <section id="equipe" class="secao equipe-retratos">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <!-- Cabeçalho da seção (padrão reutilizável) -->
+        <div class="secao-cabecalho">
+          <span class="secao-rotulo">Equipe</span>
+          <h2 class="secao-titulo">Conheça nossos profissionais</h2>
+          <p class="secao-subtitulo">Frase curta que apresenta a equipe.</p>
+        </div>
+
+        <div class="row g-4" data-aos="fade-up" data-aos-delay="200">
+
+          <!-- Profissional 1 -->
+          <div class="col-md-6 col-lg-3">
+            <article class="equipe-retrato">
+              <img class="equipe-retrato-foto" src="assets/img/profissional-1.jpg" alt="Foto de Nome do Profissional"
+                width="600" height="800" loading="lazy">
+              <!-- <div class="equipe-retrato-foto"><i class="bi bi-person-fill" aria-hidden="true"></i></div> -->
+
+              <div class="equipe-retrato-info">
+                <h3 class="equipe-retrato-nome">Nome do Profissional</h3>
+                <p class="equipe-retrato-cargo">Especialização ou cargo</p>
+                <p class="equipe-retrato-registro">Registro profissional 00000</p>
+                <!-- Contatos (troque os links; apague os ícones que não usar) -->
+                <div class="equipe-retrato-redes">
+                  <a href="https://wa.me/5551999999999" target="_blank" rel="noopener"
+                    aria-label="WhatsApp de Nome do Profissional"><i class="fa-brands fa-whatsapp"
+                      aria-hidden="true"></i></a>
+                  <a href="mailto:profissional@seudominio.com.br" aria-label="E-mail de Nome do Profissional"><i
+                      class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+                  <a href="https://www.linkedin.com/" target="_blank" rel="noopener"
+                    aria-label="LinkedIn de Nome do Profissional"><i class="fa-brands fa-linkedin-in"
+                      aria-hidden="true"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Profissional 2 -->
+          <div class="col-md-6 col-lg-3">
+            <article class="equipe-retrato">
+              <img class="equipe-retrato-foto" src="assets/img/profissional-2.jpg" alt="Foto de Nome do Profissional"
+                width="600" height="800" loading="lazy">
+              <!-- <div class="equipe-retrato-foto"><i class="bi bi-person-fill" aria-hidden="true"></i></div> -->
+
+              <div class="equipe-retrato-info">
+                <h3 class="equipe-retrato-nome">Nome do Profissional</h3>
+                <p class="equipe-retrato-cargo">Especialização ou cargo</p>
+                <p class="equipe-retrato-registro">Registro profissional 00000</p>
+                <div class="equipe-retrato-redes">
+                  <a href="https://wa.me/5551999999999" target="_blank" rel="noopener"
+                    aria-label="WhatsApp de Nome do Profissional"><i class="fa-brands fa-whatsapp"
+                      aria-hidden="true"></i></a>
+                  <a href="mailto:profissional@seudominio.com.br" aria-label="E-mail de Nome do Profissional"><i
+                      class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+                  <a href="https://www.linkedin.com/" target="_blank" rel="noopener"
+                    aria-label="LinkedIn de Nome do Profissional"><i class="fa-brands fa-linkedin-in"
+                      aria-hidden="true"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Profissional 3 -->
+          <div class="col-md-6 col-lg-3">
+            <article class="equipe-retrato">
+              <img class="equipe-retrato-foto" src="assets/img/profissional-3.jpg" alt="Foto de Nome do Profissional"
+                width="600" height="800" loading="lazy">
+              <!-- <div class="equipe-retrato-foto"><i class="bi bi-person-fill" aria-hidden="true"></i></div> -->
+
+              <div class="equipe-retrato-info">
+                <h3 class="equipe-retrato-nome">Nome do Profissional</h3>
+                <p class="equipe-retrato-cargo">Especialização ou cargo</p>
+                <p class="equipe-retrato-registro">Registro profissional 00000</p>
+                <div class="equipe-retrato-redes">
+                  <a href="https://wa.me/5551999999999" target="_blank" rel="noopener"
+                    aria-label="WhatsApp de Nome do Profissional"><i class="fa-brands fa-whatsapp"
+                      aria-hidden="true"></i></a>
+                  <a href="mailto:profissional@seudominio.com.br" aria-label="E-mail de Nome do Profissional"><i
+                      class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+                  <a href="https://www.linkedin.com/" target="_blank" rel="noopener"
+                    aria-label="LinkedIn de Nome do Profissional"><i class="fa-brands fa-linkedin-in"
+                      aria-hidden="true"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Profissional 4 -->
+          <div class="col-md-6 col-lg-3">
+            <article class="equipe-retrato">
+              <img class="equipe-retrato-foto" src="assets/img/profissional-4.jpg" alt="Foto de Nome do Profissional"
+                width="600" height="800" loading="lazy">
+              <!-- <div class="equipe-retrato-foto"><i class="bi bi-person-fill" aria-hidden="true"></i></div> -->
+
+              <div class="equipe-retrato-info">
+                <h3 class="equipe-retrato-nome">Nome do Profissional</h3>
+                <p class="equipe-retrato-cargo">Especialização ou cargo</p>
+                <p class="equipe-retrato-registro">Registro profissional 00000</p>
+                <div class="equipe-retrato-redes">
+                  <a href="https://wa.me/5551999999999" target="_blank" rel="noopener"
+                    aria-label="WhatsApp de Nome do Profissional"><i class="fa-brands fa-whatsapp"
+                      aria-hidden="true"></i></a>
+                  <a href="mailto:profissional@seudominio.com.br" aria-label="E-mail de Nome do Profissional"><i
+                      class="bi bi-envelope-fill" aria-hidden="true"></i></a>
+                  <a href="https://www.linkedin.com/" target="_blank" rel="noopener"
+                    aria-label="LinkedIn de Nome do Profissional"><i class="fa-brands fa-linkedin-in"
+                      aria-hidden="true"></i></a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+    <!-- =====================================================================
+         FAIXA COM SLIDER | layout "imagens-slider" (só estética)
+         Imagens que se alternam com efeito fade, com overlay escuro e texto central.
+         Para adicionar uma imagem: copie um <div class="swiper-slide">.
+         Use pelo menos 3 imagens para o ciclo ficar contínuo.
+         Reutilizável: copie o bloco inteiro com outro id.
+         ===================================================================== -->
+    <section id="imagens-slider" class="imagens-slider">
+      <div class="container">
+        <div class="imagens-slider-caixa">
+
+          <!-- Imagens (ficam atrás de tudo) -->
+          <div class="swiper imagens-slider-swiper" aria-hidden="true">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><img src="assets/img/galeria/001.jpg" alt=""></div>
+              <div class="swiper-slide"><img src="assets/img/galeria/002.jpg" alt="" loading="lazy"></div>
+              <div class="swiper-slide"><img src="assets/img/galeria/003.jpg" alt="" loading="lazy"></div>
+              <div class="swiper-slide"><img src="assets/img/galeria/004.jpg" alt="" loading="lazy"></div>
+            </div>
+          </div>
+
+          <!-- Camada escura sobre as imagens -->
+          <div class="imagens-slider-overlay"></div>
+
+          <!-- Setas (ficam sobre a imagem, uma de cada lado) -->
+          <button class="imagens-slider-seta imagens-slider-anterior" type="button" aria-label="Imagem anterior">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          </button>
+          <button class="imagens-slider-seta imagens-slider-proxima" type="button" aria-label="Próxima imagem">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+
+          <!-- Conteúdo -->
+          <div class="imagens-slider-conteudo">
+            <h2 class="imagens-slider-titulo">Conheça nosso espaço</h2>
+            <p class="imagens-slider-texto">Um ambiente moderno e reservado, preparado para proporcionar atendimento
+              jurídico com conforto e privacidade.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+
+
+
+
+
     <!-- =====================================================================
          DEPOIMENTOS | layout "depoimentos-carrossel" (Swiper)
          Desktop: 3 cards | Tablet: 2 cards | Mobile: 1 card
@@ -838,7 +1020,7 @@
     </section>
 
 
-    
+
 
     <!-- =====================================================================
          FAIXA COM IMAGEM FIXA | layout "faixa-imagem" (só estética)
@@ -1043,7 +1225,7 @@
             <label for="cardapioBusca" class="visually-hidden">Buscar no cardápio</label>
             <i class="bi bi-search" aria-hidden="true"></i>
             <input type="search" id="cardapioBusca" class="form-control cardapio-campo"
-                   placeholder="Digite aqui sua busca" autocomplete="off">
+              placeholder="Digite aqui sua busca" autocomplete="off">
           </div>
 
           <!-- Contador de resultados (o texto é preenchido pelo main.js) -->
@@ -1053,9 +1235,21 @@
           <div class="cardapio-categoria">
             <h3 class="cardapio-categoria-titulo">Cafés</h3>
             <ul class="cardapio-itens">
-              <li class="cardapio-item"><a href="assets/img/cardapio/cafe1.jpg" class="cardapio-foto" data-title="Espresso" data-description="Grão selecionado, intenso e encorpado."><img src="assets/img/cardapio/cafe1.jpg" alt="Foto: Espresso" width="40" height="40" loading="lazy"></a><span class="cardapio-nome">Espresso</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$ 6,00</span></li>
-              <li class="cardapio-item"><a href="assets/img/cardapio/cafe2.jpg" class="cardapio-foto" data-title="Cappuccino"><img src="assets/img/cardapio/cafe2.jpg" alt="Foto: Cappuccino" width="40" height="40" loading="lazy"></a><span class="cardapio-nome">Cappuccino</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$ 12,00</span><small class="cardapio-obs">Cappuccino, leite vaporizado e canela.</small></li>
-              <li class="cardapio-item"><a href="assets/img/cardapio/cafe3.jpg" class="cardapio-foto" data-title="Espresso" data-description="Grão selecionado, intenso e encorpado."><img src="assets/img/cardapio/cafe3.jpg" alt="Foto: Coado" width="40" height="40" loading="lazy"></a><span class="cardapio-nome">Coado</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$ 4,00</span></li>
+              <li class="cardapio-item"><a href="assets/img/cardapio/cafe1.jpg" class="cardapio-foto"
+                  data-title="Espresso" data-description="Grão selecionado, intenso e encorpado."><img
+                    src="assets/img/cardapio/cafe1.jpg" alt="Foto: Espresso" width="40" height="40"
+                    loading="lazy"></a><span class="cardapio-nome">Espresso</span><span
+                  class="cardapio-linha"></span><span class="cardapio-preco">R$ 6,00</span></li>
+              <li class="cardapio-item"><a href="assets/img/cardapio/cafe2.jpg" class="cardapio-foto"
+                  data-title="Cappuccino"><img src="assets/img/cardapio/cafe2.jpg" alt="Foto: Cappuccino" width="40"
+                    height="40" loading="lazy"></a><span class="cardapio-nome">Cappuccino</span><span
+                  class="cardapio-linha"></span><span class="cardapio-preco">R$ 12,00</span><small
+                  class="cardapio-obs">Cappuccino, leite vaporizado e canela.</small></li>
+              <li class="cardapio-item"><a href="assets/img/cardapio/cafe3.jpg" class="cardapio-foto"
+                  data-title="Espresso" data-description="Grão selecionado, intenso e encorpado."><img
+                    src="assets/img/cardapio/cafe3.jpg" alt="Foto: Coado" width="40" height="40"
+                    loading="lazy"></a><span class="cardapio-nome">Coado</span><span class="cardapio-linha"></span><span
+                  class="cardapio-preco">R$ 4,00</span></li>
             </ul>
           </div>
 
@@ -1063,9 +1257,20 @@
           <div class="cardapio-categoria">
             <h3 class="cardapio-categoria-titulo">Doces</h3>
             <ul class="cardapio-itens">
-              <li class="cardapio-item"><a href="assets/img/cardapio/bolo-cenoura.jpg" class="cardapio-foto" data-title="Bolo" data-description="Bolo Ceneoura"><img src="assets/img/cardapio/bolo-cenoura.jpg" alt="Foto: Bolo" width="40" height="40" loading="lazy"></a><span class="cardapio-nome">Bolo de Cenoura</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$ 16,00</span></li>
-              <li class="cardapio-item"><a href="assets/img/cardapio/browie1.jpg" class="cardapio-foto" data-title="Browie" data-description="Browie"><img src="assets/img/cardapio/browie1.jpg" alt="Foto: Browie" width="40" height="40" loading="lazy"></a><span class="cardapio-nome">Browie</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$ 8,50</span></li>
-              <li class="cardapio-item"><a href="assets/img/cardapio/torta1.jpg" class="cardapio-foto" data-title="Torta"><img src="assets/img/cardapio/torta1.jpg" alt="Foto: Torta" width="40" height="40" loading="lazy"></a><span class="cardapio-nome">Torta de Frango</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$ 12,00</span><small class="cardapio-obs">Frango desfiado com recheio de catupiri.</small></li>
+              <li class="cardapio-item"><a href="assets/img/cardapio/bolo-cenoura.jpg" class="cardapio-foto"
+                  data-title="Bolo" data-description="Bolo Ceneoura"><img src="assets/img/cardapio/bolo-cenoura.jpg"
+                    alt="Foto: Bolo" width="40" height="40" loading="lazy"></a><span class="cardapio-nome">Bolo de
+                  Cenoura</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$ 16,00</span></li>
+              <li class="cardapio-item"><a href="assets/img/cardapio/browie1.jpg" class="cardapio-foto"
+                  data-title="Browie" data-description="Browie"><img src="assets/img/cardapio/browie1.jpg"
+                    alt="Foto: Browie" width="40" height="40" loading="lazy"></a><span
+                  class="cardapio-nome">Browie</span><span class="cardapio-linha"></span><span class="cardapio-preco">R$
+                  8,50</span></li>
+              <li class="cardapio-item"><a href="assets/img/cardapio/torta1.jpg" class="cardapio-foto"
+                  data-title="Torta"><img src="assets/img/cardapio/torta1.jpg" alt="Foto: Torta" width="40" height="40"
+                    loading="lazy"></a><span class="cardapio-nome">Torta de Frango</span><span
+                  class="cardapio-linha"></span><span class="cardapio-preco">R$ 12,00</span><small
+                  class="cardapio-obs">Frango desfiado com recheio de catupiri.</small></li>
             </ul>
           </div>
 

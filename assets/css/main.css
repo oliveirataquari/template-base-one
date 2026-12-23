@@ -2061,6 +2061,230 @@ h6 {
 
 
 /* =========================================================================
+   25. FAIXA COM SLIDER | layout "imagens-slider" (largura do container)
+   ========================================================================= */
+
+/* Seção: só dá espaço acima e abaixo da caixa (para trocar o fundo, use a classe secao-fundo) */
+.imagens-slider {
+  padding: 2.5rem 0;
+}
+
+/* Caixa com cantos arredondados, na largura do container */
+.imagens-slider-caixa {
+  /* ---- AJUSTES (mude aqui) ---- */
+  --slider-altura: 600px;                         /* 30% da altura da janela | ou fixa: 300px */
+  --slider-overlay: rgba(17, 24, 39, .6);        /* cor e escuridão (último número: 0 a 1) */
+
+  position: relative;
+  isolation: isolate;              /* evita falha de cantos arredondados no Safari */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--slider-altura);              /* altura mínima: cresce sozinha se o texto precisar */
+  padding: 3rem 1.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  text-align: center;
+  color: #fff;
+}
+
+/* Altura menor no celular (abaixo de 768px) */
+@media (max-width: 767.98px) {
+  .imagens-slider-caixa {
+    --slider-altura: 300px;
+  }
+}
+
+
+/* Slider ocupando toda a caixa, atrás do overlay e do texto */
+.imagens-slider-swiper {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.imagens-slider-swiper .swiper-slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;               /* preenche sem deformar */
+}
+
+/* Camada escura sobre as imagens */
+.imagens-slider-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--slider-overlay);
+}
+
+/* Conteúdo à frente de tudo (com folga nas laterais para as setas não ficarem em cima do texto) */
+.imagens-slider-conteudo {
+  position: relative;
+  z-index: 2;
+  padding: 0 3.5rem;
+}
+.imagens-slider-titulo {
+  margin-bottom: .5rem;
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+}
+.imagens-slider-texto {
+  max-width: 40rem;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, .9);
+}
+
+/* ----- Setas (sobre a imagem, centralizadas na vertical) ----- */
+.imagens-slider-seta {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;                      /* acima do overlay e do texto */
+  width: 2.75rem;
+  height: 2.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 1.1rem;
+  color: #fff;
+  background: rgba(255, 255, 255, .15);
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 50%;
+  transition: background-color .2s, border-color .2s;
+}
+.imagens-slider-seta:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+.imagens-slider-seta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.imagens-slider-anterior { left: .75rem; }
+.imagens-slider-proxima  { right: .75rem; }
+
+
+
+
+
+
+/* =========================================================================
+   27. EQUIPE | layout "equipe-retratos"
+   Foto em formato retrato com as informações sobre a imagem (faixa azul em degradê).
+   ========================================================================= */
+
+/* ----- Card: a foto é o próprio card ----- */
+.equipe-retrato {
+  position: relative;
+  aspect-ratio: 3 / 4;             /* formato retrato (vertical) */
+  overflow: hidden;                /* mantém foto e faixa dentro dos cantos arredondados */
+  border-radius: 1rem;
+  background: rgba(var(--bs-primary-rgb), .08);
+  transition: transform .25s, box-shadow .25s;
+}
+.equipe-retrato:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(17, 24, 39, .12);
+}
+
+/* ----- Foto (imagem ou placeholder) preenchendo todo o card ----- */
+.equipe-retrato-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+
+  /* Placeholder: ícone de pessoa centralizado (some quando usar <img>) */
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 18%;
+  color: var(--color-primary);
+  font-size: 6rem;
+}
+img.equipe-retrato-foto {
+  display: block;
+  padding: 0;
+  object-fit: cover;               /* preenche sem deformar */
+  object-position: center top;     /* mantém o rosto visível ao cortar */
+}
+
+/* ----- Informações (faixa azul em degradê na base, sempre visível) ----- */
+.equipe-retrato-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3.5rem 1.25rem 1.25rem;   /* o espaço de cima é a área do degradê */
+  color: #fff;
+  background: linear-gradient(
+    to top,
+    rgba(var(--bs-primary-rgb), .95) 0%,
+    rgba(var(--bs-primary-rgb), .9) 60%,
+    rgba(var(--bs-primary-rgb), 0) 100%
+  );
+}
+
+.equipe-retrato-nome {
+  margin-bottom: .1rem;
+  font-size: 1.1rem;
+  color: #fff;
+}
+.equipe-retrato-cargo {
+  margin-bottom: .25rem;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  font-size: .9rem;
+  color: rgba(255, 255, 255, .95);
+}
+.equipe-retrato-registro {
+  margin-bottom: .5rem;
+  font-size: .8rem;
+  color: rgba(255, 255, 255, .8);
+}
+.equipe-retrato-bio {
+  margin-bottom: .75rem;
+  font-size: .85rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, .9);
+}
+
+/* ----- Contatos (ícones em círculos com borda branca) ----- */
+.equipe-retrato-redes {
+  display: flex;
+  gap: .5rem;
+}
+.equipe-retrato-redes a {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .85rem;
+  color: #fff;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, .6);
+  border-radius: 50%;
+  transition: color .2s, background-color .2s, border-color .2s;
+}
+.equipe-retrato-redes a:hover {
+  color: var(--color-primary);
+  background: #fff;
+  border-color: #fff;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* =========================================================================
    8. Tiago | CSS personalizado
    ========================================================================= */
 

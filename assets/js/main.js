@@ -491,6 +491,36 @@
 
 
 
+  /* ---------------------------------------------------------------------
+     FAIXA COM SLIDER (Swiper, efeito slide, com setas)
+        - Troca as imagens sozinho, deslizando para o lado
+        - Setas: botões dentro da própria faixa (cada faixa usa as suas)
+        - Funciona para quantas faixas houver na página
+        - "delay" = tempo (ms) que cada imagem fica na tela
+        - "speed" = duração (ms) do deslize entre uma imagem e outra
+     --------------------------------------------------------------------- */
+  if (typeof Swiper !== "undefined") {
+    document.querySelectorAll(".imagens-slider-swiper").forEach(function (el) {
+      const faixa = el.closest(".imagens-slider");
+
+      new Swiper(el, {
+        loop: true,
+        speed: 800,                          // deslize mais rápido que o fade (que usava 1500)
+        allowTouchMove: false,               // sem arrastar (a troca manual é pelas setas)
+        navigation: {
+          prevEl: faixa.querySelector(".imagens-slider-anterior"),
+          nextEl: faixa.querySelector(".imagens-slider-proxima")
+        },
+        autoplay: {
+          delay: 5000,
+          disableOnInteraction: false        // depois de clicar numa seta, continua trocando sozinho
+        }
+      });
+    });
+  }
+
+
+
 
 
 
